@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JaiBougé — Maquettes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="page-head">
+    <p class="brand">JaiBougé · maquettes Phase 3</p>
+    <p class="sub">Clique un écran — pas de backend.</p>
+  </header>
+
+  <nav class="screen-nav">
+    <button type="button" data-screen="e1" class="active">E1 Onboarding</button>
+    <button type="button" data-screen="e2">E2 Home</button>
+    <button type="button" data-screen="e4">E4 Trajets</button>
+    <button type="button" data-screen="e6">E6 Guidage</button>
+    <button type="button" data-screen="e8">E8 Arrivée</button>
+  </nav>
+
+  <main class="stage">
+    <div class="phone">
+      <!-- E1 -->
+      <section id="e1" class="screen active">
+        <div class="screen-body center">
+          <p class="logo-word">JaiBougé</p>
+          <h1>Bouge sans te perdre.</h1>
+          <p class="lead">On t’accompagne jusqu’à destination, simplement.</p>
+          <ol class="steps-onboard">
+            <li>Dis où tu vas</li>
+            <li>Choisis un trajet</li>
+            <li>Suis les étapes — on te prévient pour descendre</li>
+          </ol>
+          <button type="button" class="cta" data-screen="e2">Autoriser la position</button>
+          <button type="button" class="cta-ghost" data-screen="e2">Plus tard</button>
+        </div>
+      </section>
+
+      <!-- E2 -->
+      <section id="e2" class="screen">
+        <div class="topbar">
+          <span class="logo-word sm">JaiBougé</span>
+        </div>
+        <div class="screen-body">
+          <p class="slogan">Bouge sans te perdre.</p>
+          <label class="field-label">Départ</label>
+          <div class="field readonly">
+            <span class="dot"></span>
+            Ma position
+          </div>
+          <label class="field-label">Destination</label>
+          <input class="field input" type="text" placeholder="Ex. Plateau, Adjamé…" value="Plateau" readonly />
+          <button type="button" class="cta" data-screen="e4">Voir les trajets</button>
+        </div>
+      </section>
+
+      <!-- E4 -->
+      <section id="e4" class="screen">
+        <div class="topbar">
+          <button type="button" class="back" data-screen="e2">←</button>
+          <span>Trajets vers Plateau</span>
+        </div>
+        <div class="screen-body">
+          <button type="button" class="route-card" data-screen="e6">
+            <strong>Plus simple</strong>
+            <span>Wôrô → marche · 2 étapes</span>
+            <em class="ok">Fiable</em>
+          </button>
+          <button type="button" class="route-card" data-screen="e6">
+            <strong>Moins de changes</strong>
+            <span>Gbaka · 1 étape</span>
+            <em class="ok">Fiable</em>
+          </button>
+          <button type="button" class="route-card warn" data-screen="e6">
+            <strong>Plus rapide (estim.)</strong>
+            <span>SOTRA → wôrô · 2 étapes</span>
+            <em class="warn-badge">À confirmer</em>
+          </button>
+        </div>
+      </section>
+
+      <!-- E6 -->
+      <section id="e6" class="screen">
+        <div class="topbar">
+          <span>Étape 2/4</span>
+          <button type="button" class="back" data-screen="e4">×</button>
+        </div>
+        <div class="progress"><i style="width:50%"></i></div>
+        <div class="map-fake">
+          <div class="map-pin">●</div>
+          <p>Carte — position + étape</p>
+        </div>
+        <div class="sheet">
+          <p class="now-label">Maintenant</p>
+          <h2>Monte le wôrô direction Adjamé</h2>
+          <p class="muted">Indices : panneau « Adjamé », cri du apprentis, côté droit de l’arrêt.</p>
+          <p class="next">Prochaine : descendre à Plateau</p>
+          <div class="alert-row">
+            <button type="button" class="chip orange" id="btn-approche">Simuler approche</button>
+            <button type="button" class="chip strong" id="btn-now">Simuler « maintenant »</button>
+            <button type="button" class="chip" data-screen="e8">Arriver</button>
+          </div>
+        </div>
+        <div id="banner-approche" class="banner approche hidden">Approche — prépare-toi à descendre</div>
+        <div id="overlay-now" class="overlay-now hidden">
+          <p>C’est maintenant</p>
+          <strong>Descends ici</strong>
+          <button type="button" class="cta light" id="dismiss-now">OK</button>
+        </div>
+      </section>
+
+      <!-- E8 -->
+      <section id="e8" class="screen">
+        <div class="screen-body center">
+          <p class="arrived">✓</p>
+          <h1>Tu es arrivé.</h1>
+          <button type="button" class="cta" data-screen="e2">Nouveau trajet</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
